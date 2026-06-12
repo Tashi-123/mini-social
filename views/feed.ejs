@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feed - MiniSocial</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="container">
+    <div class="card">
+      <form action="/posts" method="POST">
+        <textarea name="content" rows="3" placeholder="What's on your mind, <%= currentUser.username %>?" required></textarea>
+        <button type="submit">Post</button>
+      </form>
+    </div>
+
+    <% posts.forEach(post => { %>
+      <div class="card">
+        <div class="post-header">
+          <a href="/users/<%= post.author.id %>"><%= post.author.username %></a>
+          <span class="post-meta"><%= new Date(post.createdAt).toLocaleString() %></span>
+        </div>
+        <div class="post-content"><%= post.content %></div>
+
+        <div class="actions">
+          <form action="/posts/<%= post.id %>/like" method="POST">
+            <button type="submit" class="<%= post.likes.includes(currentUser.id) ? 'liked' : '' %>">
+              <%= post.likes.includes(currentUser.id) ? 'Liked' : 'Like' %> (<%= post.likes.length %>)
+            </button>
+          </form>
+        </div>
+
+        <div class="comments">
+          <% post.commentList.forEach(c => { %>
+            <div class="comment">
+              <strong><%= c.author.username %>:</strong> <%= c.content %>
+            </div>
+          <% }) %>
+          <form action="/posts/<%= post.id %>/comments" method="POST">
+            <input type="text" name="content" placeholder="Write a comment..." required>
+            <button type="submit">Comment</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+
+    <% if (posts.length === 0) { %>
+      <p style="text-align:center; color:#65676b;">No posts yet. Be the first to post!</p>
+    <% } %>
+  </div>
+</body>
+</html>

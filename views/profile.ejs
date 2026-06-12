@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= profileUser.username %> - MiniSocial</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="container">
+    <div class="card">
+      <h2><%= profileUser.username %></h2>
+
+      <% if (profileUser.id === currentUser.id) { %>
+        <form action="/profile/bio" method="POST" style="margin:10px 0;">
+          <textarea name="bio" rows="2" placeholder="Write something about yourself..."><%= profileUser.bio %></textarea>
+          <button type="submit">Save Bio</button>
+        </form>
+      <% } else { %>
+        <p class="bio"><%= profileUser.bio || 'No bio yet.' %></p>
+      <% } %>
+
+      <div class="stats">
+        <%= profileUser.followers.length %> Followers &nbsp;|&nbsp; <%= profileUser.following.length %> Following
+      </div>
+
+      <% if (profileUser.id !== currentUser.id) { %>
+        <form action="/users/<%= profileUser.id %>/follow" method="POST">
+          <button type="submit" class="<%= profileUser.followers.includes(currentUser.id) ? 'following' : '' %>">
+            <%= profileUser.followers.includes(currentUser.id) ? 'Unfollow' : 'Follow' %>
+          </button>
+        </form>
+      <% } %>
+    </div>
+
+    <h3 style="margin: 10px 0;">Posts</h3>
+    <% posts.forEach(post => { %>
+      <div class="card">
+        <div class="post-header">
+          <a href="/users/<%= post.author.id %>"><%= post.author.username %></a>
+          <span class="post-meta"><%= new Date(post.createdAt).toLocaleString() %></span>
+        </div>
+        <div class="post-content"><%= post.content %></div>
+
+        <div class="actions">
+          <form action="/posts/<%= post.id %>/like" method="POST">
+            <button type="submit" class="<%= post.likes.includes(currentUser.id) ? 'liked' : '' %>">
+              <%= post.likes.includes(currentUser.id) ? 'Liked' : 'Like' %> (<%= post.likes.length %>)
+            </button>
+          </form>
+        </div>
+
+        <div class="comments">
+          <% post.commentList.forEach(c => { %>
+            <div class="comment">
+              <strong><%= c.author.username %>:</strong> <%= c.content %>
+            </div>
+          <% }) %>
+          <form action="/posts/<%= post.id %>/comments" method="POST">
+            <input type="text" name="content" placeholder="Write a comment..." required>
+            <button type="submit">Comment</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+
+    <% if (posts.length === 0) { %>
+      <p style="text-align:center; color:#65676b;">No posts yet.</p>
+    <% } %>
+  </div>
+</body>
+</html>

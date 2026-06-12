@@ -1,0 +1,125 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+
+body {
+  background: #f0f2f5;
+  color: #1c1e21;
+}
+
+nav {
+  background: #4267B2;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+nav .brand { font-size: 20px; }
+
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+textarea, input[type=text], input[type=password] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccd0d5;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+button, .btn {
+  background: #4267B2;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+button.liked {
+  background: #e74c3c;
+}
+
+button.following {
+  background: #888;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.post-header a {
+  font-weight: bold;
+  color: #4267B2;
+  text-decoration: none;
+}
+
+.post-meta { font-size: 12px; color: #65676b; }
+
+.post-content { margin: 8px 0; font-size: 15px; }
+
+.actions { display: flex; gap: 10px; margin-top: 8px; }
+
+.comments { margin-top: 10px; border-top: 1px solid #eee; padding-top: 8px; }
+
+.comment {
+  background: #f0f2f5;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.comment strong { color: #4267B2; }
+
+.error { color: #e74c3c; margin-bottom: 10px; font-size: 13px; }
+
+.auth-box {
+  max-width: 360px;
+  margin: 60px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.auth-box h2 { margin-bottom: 15px; text-align: center; }
+
+.user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.user-row a { color: #4267B2; font-weight: bold; text-decoration: none; }
+
+.bio { color: #65676b; font-size: 13px; margin: 5px 0 10px; }
+
+.stats { font-size: 13px; color: #65676b; margin-bottom: 10px; }

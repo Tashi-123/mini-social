@@ -1,0 +1,11 @@
+<nav>
+  <a href="/" class="brand" style="font-weight:bold; text-decoration:none; color:white;">MiniSocial</a>
+  <div>
+    <a href="/">Feed</a>
+    <a href="/users">Users</a>
+    <a href="/users/<%= currentUser.id %>">My Profile</a>
+    <form action="/logout" method="POST" style="display:inline;">
+      <a href="#" onclick="this.closest('form').submit(); return false;" style="margin-left:15px;">Logout</a>
+    </form>
+  </div>
+</nav>

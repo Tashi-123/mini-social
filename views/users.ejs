@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Users - MiniSocial</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <div class="container">
+    <div class="card">
+      <h2>All Users</h2>
+      <% users.forEach(u => { %>
+        <div class="user-row">
+          <a href="/users/<%= u.id %>"><%= u.username %></a>
+          <span class="post-meta"><%= u.followers.length %> followers</span>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>
